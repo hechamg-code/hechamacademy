@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HECHAM ACADEMY | Redirecting...</title>
+  <script>
+    // SPA fallback for GitHub Pages: redirects deep links into index.html with hash route
+    (function () {
+      var l = window.location;
+      var segments = l.pathname.split('/').filter(Boolean);
+      var repoBase = /\.github\.io$/i.test(l.hostname) && segments.length > 0 ? '/' + segments[0] + '/' : '/';
+      var rest = /\.github\.io$/i.test(l.hostname) ? segments.slice(1).join('/') : segments.join('/');
+      var target = repoBase + (rest ? '#/' + rest : '#/ar');
+      l.replace(target);
+    })();
+  </script>
+</head>
+<body></body>
+</html>
