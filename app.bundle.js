@@ -2734,11 +2734,14 @@ function renderHomePage(container, lang) {
                 ${renderScientificDiagram('electric-field', lang)}
               </div>
             </div>
-            <div>
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
               <button type="button" class="btn btn-gold" data-go-page="physics">
                 <span>${t.enterSection}</span>
                 <span aria-hidden="true">${lang === 'ar' ? '←' : '→'}</span>
               </button>
+              <a href="https://hechamg-code.github.io/physics-grade10-T2/" target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+                <span>${lang === 'ar' ? '⚛️ فيزياء العاشر (ف2) — القوى وقوانين نيوتن' : '⚛️ Grade 10 Physics (T2)'}</span>
+              </a>
             </div>
           </article>
 
