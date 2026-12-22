@@ -3026,8 +3026,21 @@ function renderPhysicsPage(container, lang) {
             .join('')}
         </div>
 
-        <div id="physics-content-area"></div>
-      </div>
+        <article class="academic-card" style="background:linear-gradient(140deg,var(--navy-900),var(--navy-800));color:var(--ivory-50);padding:26px;margin-bottom:24px;border-color:rgba(212,175,55,0.45);">
+          <div class="card-meta-row">
+            <span class="pill-badge pill-badge-gold">🚀 ${lang === 'ar' ? 'منصة تفاعلية · الفصل الثاني' : 'Interactive Platform · Term 2'}</span>
+            <span class="pill-badge pill-badge-teal-dark">${lang === 'ar' ? 'الصف العاشر' : 'Grade 10'}</span>
+          </div>
+          <h3 style="color:var(--ivory-50);font-size:1.3rem;">${lang === 'ar' ? 'منصة فيزياء الصف العاشر التفاعلية — القوى وقوانين نيوتن' : 'Grade 10 Interactive Physics — Forces & Newton’s Laws'}</h3>
+          <p style="color:var(--text-on-dark-muted);">${lang === 'ar' ? 'محاكيات وتجارب افتراضية حيّة، بنك مصطلحات، بنك أسئلة محلول، واختبارات إلكترونية مع شهادات إنجاز رقمية (مدرسة المعارف الحلقة الثالثة بنين).' : 'Live virtual simulations, bilingual glossary, solved question bank, and interactive quizzes with digital certificates.'}</p>
+          <div class="card-footer-row">
+            <a href="https://hechamg-code.github.io/physics-grade10-T2/" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+              ${lang === 'ar' ? '🌐 فتح المنصة التفاعلية ←' : '🌐 Open Interactive Platform →'}
+            </a>
+          </div>
+        </article>
+
+        <div id="physics-content-area"></div>      </div>
     </section>
   `;
 
