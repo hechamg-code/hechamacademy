@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>مختبر أكاديمية هشام ثلاثي الأبعاد | HECHAM ACADEMY 3D Lab</title>
+  <meta name="description" content="مختبر تفاعلي ثلاثي الأبعاد يضم نموذج الخلية الحيوانية، دائرة قانون أوم، المستوى المائل، ونموذج الذرة — أكاديمية هشام." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --navy-950: #040b18;
+  --navy-900: #07152a;
+  --navy-800: #0e2444;
+  --gold-400: #d4af37;
+  --gold-300: #f5e1a4;
+  --teal-400: #2dd4bf;
+  --teal-300: #5eead4;
+  --text: #f3f6fc;
+  --muted: #9db0ce;
+  --border: rgba(212, 175, 55, 0.25);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --radius: 18px;
+  --font-ar: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-ar);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.12), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(212, 175, 55, 0.14), transparent 34%),
+    linear-gradient(180deg, #040b18 0%, #07152a 55%, #050f20 100%);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.container {
+  width: min(1320px, calc(100% - 1.5rem));
+  margin-inline: auto;
+}
+
+/* Header */
+.lab-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: rgba(4, 11, 24, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+}
+
+.lab-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #040b18;
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.35);
+  flex-shrink: 0;
+}
+
+.brand-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.brand-meta strong {
+  font-size: 0.96rem;
+  color: var(--gold-300);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-meta span {
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.btn-chip {
+  height: 36px;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 36, 68, 0.75);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btn-chip:hover {
+  border-color: var(--teal-400);
+  color: var(--teal-300);
+}
+
+.btn-chip[aria-pressed="true"] {
+  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--teal-300);
+}
+
+.btn-gold {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+  color: #040b18;
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  color: #040b18;
+  filter: brightness(1.06);
+}
+
+/* Main */
+.lab-main {
+  padding: 1.15rem 0 2rem;
+}
+
+/* Experiment Tabs */
+.exp-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
+  -webkit-overflow-scrolling: touch;
+}
+.exp-tabs::-webkit-scrollbar { display: none; }
+
+.exp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 36, 68, 0.55);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.exp-tab:hover {
+  border-color: var(--gold-400);
+  color: var(--text);
+}
+
+.exp-tab.active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(45, 212, 191, 0.18));
+  border-color: var(--gold-400);
+  color: var(--gold-300);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Workspace Grid */
+.lab-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.stage-card,
+.panel-card {
+  background: rgba(7, 21, 42, 0.86);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+}
+
+.stage-card {
+  overflow: hidden;
+}
+
+.stage-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.stage-pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal-300);
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.25rem;
+}
+
+.stage-title {
+  margin: 0;
+  font-size: clamp(1.08rem, 2vw, 1.38rem);
+  font-weight: 700;
+  color: var(--gold-300);
+}
+
+.stage-hint {
+  font-size: 0.76rem;
+  color: var(--muted);
+  background: rgba(14, 36, 68, 0.7);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 60vh, 580px);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(14, 36, 68, 0.75), rgba(3, 8, 18, 0.96) 72%);
+  touch-action: none;
+  cursor: grab;
+}
+
+.canvas-wrap:active {
+  cursor: grabbing;
+}
+
+#sceneCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas-hud {
+  position: absolute;
+  bottom: 0.75rem;
+  inset-inline-end: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(4, 11, 24, 0.75);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+}
+
+.canvas-hud span {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--teal-300);
+  padding-inline: 0.35rem;
+}
+
+.hud-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 36, 68, 0.9);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.hud-btn:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-300);
+}
+
+/* Controls Panel */
+.panel-card {
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.panel-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.exp-controls {
+  display: none;
+  gap: 0.9rem;
+}
+
+.exp-controls.active {
+  display: grid;
+}
+
+.control-row {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.control-row label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.label-pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label-pair output {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--teal-300);
+}
+
+.inline-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(14, 36, 68, 0.55);
+  border: 1px solid var(--border-subtle);
+}
+
+.inline-toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal-400);
+  cursor: pointer;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold-400);
+  cursor: pointer;
+}
+
+select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: #0a1b34;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.formula-strip {
+  text-align: center;
+  padding: 0.55rem;
+  border-radius: 10px;
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  color: var(--teal-300);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.readouts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+}
+
+.readout {
+  padding: 0.6rem 0.7rem;
+  border-radius: 11px;
+  background: rgba(14, 36, 68, 0.72);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 0.1rem;
+}
+
+.readout span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.readout strong {
+  font-size: 0.96rem;
+  color: var(--gold-300);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-primary,
+.btn-ghost {
+  flex: 1 1 auto;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-400));
+  color: #040b18;
+}
+
+.btn-ghost {
+  background: rgba(14, 36, 68, 0.65);
+  color: var(--text);
+  border-color: var(--border-subtle);
+}
+
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-ghost:hover { border-color: var(--teal-400); color: var(--teal-300); }
+
+/* Organelle chips */
+.organelle-legend {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+}
+
+.org-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(14, 36, 68, 0.55);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: start;
+  transition: all 0.2s ease;
+}
+
+.org-btn:hover,
+.org-btn.active {
+  border-color: var(--gold-400);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+.org-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.info-callout {
+  padding: 0.75rem 0.85rem;
+  border-radius: 11px;
+  background: rgba(45, 212, 191, 0.08);
+  border-inline-start: 3px solid var(--teal-400);
+  font-size: 0.83rem;
+  color: var(--text);
+}
+
+/* Footer */
+.lab-footer {
+  padding: 1rem 0 calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .lab-workspace {
+    grid-template-columns: 1fr;
+  }
+  .canvas-wrap {
+    height: clamp(320px, 50vh, 460px);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 1rem);
+  }
+  .brand-meta span,
+  #resetCamBtn {
+    display: none;
+  }
+  .brand-meta strong {
+    font-size: 0.86rem;
+  }
+  .btn-chip {
+    height: 32px;
+    padding: 0 0.62rem;
+    font-size: 0.74rem;
+  }
+  .stage-topbar {
+    padding: 0.75rem 0.9rem;
+  }
+  .stage-hint {
+    display: none;
+  }
+  .canvas-wrap {
+    height: 310px;
+  }
+  .organelle-legend {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="container lab-header-inner">
+      <a class="lab-brand" href="./index.html" id="backHomeLink">
+        <span class="brand-badge">3D</span>
+        <div class="brand-meta">
+          <strong data-ar="أكاديمية هشام — المختبر ثلاثي الأبعاد" data-en="HECHAM ACADEMY — 3D Lab">أكاديمية هشام — المختبر ثلاثي الأبعاد</strong>
+          <span data-ar="تجارب تفاعلية مجسمة · تدوير باللمس والماوس" data-en="Interactive 3D Models · Touch & Mouse Orbit">تجارب تفاعلية مجسمة · تدوير باللمس والماوس</span>
+        </div>
+      </a>
+
+      <div class="lab-actions">
+        <button type="button" class="btn-chip" id="resetCamBtn" data-ar="↺ إعادة الزاوية" data-en="↺ Reset View">↺ إعادة الزاوية</button>
+        <button type="button" class="btn-chip" id="autoRotateBtn" aria-pressed="true" data-ar="⟳ تدوير تلقائي" data-en="⟳ Auto-Rotate">⟳ تدوير تلقائي</button>
+        <button type="button" class="btn-chip btn-gold" id="langBtn">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container lab-main">
+    <!-- Experiment Selector Tabs -->
+    <nav class="exp-tabs" role="tablist" aria-label="اختر التجربة ثلاثية الأبعاد">
+      <button type="button" class="exp-tab active" role="tab" aria-selected="true" data-exp="cell">
+        <span class="tab-icon">🧬</span>
+        <span data-ar="الخلية الحيوانية" data-en="Animal Cell">الخلية الحيوانية</span>
+      </button>
+      <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp="ohm">
+        <span class="tab-icon">⚡</span>
+        <span data-ar="دائرة قانون أوم" data-en="Ohm's Law Circuit">دائرة قانون أوم</span>
+      </button>
+      <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp="incline">
+        <span class="tab-icon">📐</span>
+        <span data-ar="المستوى المائل" data-en="Inclined Plane">المستوى المائل</span>
+      </button>
+      <button type="button" class="exp-tab" role="tab" aria-selected="false" data-exp="atom">
+        <span class="tab-icon">⚛️</span>
+        <span data-ar="نموذج الذرة" data-en="Atomic Model">نموذج الذرة</span>
+      </button>
+    </nav>
+
+    <!-- Main 3D Stage + Controls -->
+    <section class="lab-workspace">
+      <div class="stage-card">
+        <div class="stage-topbar">
+          <div>
+            <span class="stage-pill" id="stageCategory">الأحياء · الصف السابع</span>
+            <h1 class="stage-title" id="stageTitle">نموذج الخلية الحيوانية ثلاثي الأبعاد</h1>
+          </div>
+          <div class="stage-hint" data-ar="اسحب للتدوير • عجلة الفأرة أو إصبعين للتكبير" data-en="Drag to orbit • Scroll or pinch to zoom">
+            اسحب للتدوير • عجلة الفأرة أو إصبعين للتكبير
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="sceneCanvas" aria-label="عرض ثلاثي الأبعاد تفاعلي"></canvas>
+          <div class="canvas-hud">
+            <span id="hudZoom">100%</span>
+            <button type="button" class="hud-btn" id="zoomInBtn" aria-label="تكبير">+</button>
+            <button type="button" class="hud-btn" id="zoomOutBtn" aria-label="تصغير">−</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Controls & Info Panel -->
+      <aside class="panel-card" id="controlsPanel">
+        <p class="panel-desc" id="stageDesc"></p>
+
+        <!-- Controls for Animal Cell -->
+        <div class="exp-controls active" data-panel="cell">
+          <div class="control-row">
+            <label for="cellCutaway" data-ar="شفافية الغشاء البلازمي (مقطع عرضي)" data-en="Membrane Transparency (Cutaway)">شفافية الغشاء البلازمي (مقطع عرضي)</label>
+            <input type="range" id="cellCutaway" min="15" max="90" value="38" />
+          </div>
+          <div class="control-row inline-toggle">
+            <label for="cellLabels" data-ar="إظهار التسميات التفاعلية" data-en="Show Interactive Labels">إظهار التسميات التفاعلية</label>
+            <input type="checkbox" id="cellLabels" checked />
+          </div>
+          <div class="organelle-legend" id="organelleList"></div>
+          <div class="info-callout" id="organelleInfo">
+            <strong data-ar="انقر على أي عضيّة أعلاه لعرض وظيفتها العلمية" data-en="Click any organelle above to inspect its function">انقر على أي عضيّة أعلاه لعرض وظيفتها العلمية</strong>
+          </div>
+        </div>
+
+        <!-- Controls for Ohm's Law -->
+        <div class="exp-controls" data-panel="ohm">
+          <div class="control-row">
+            <div class="label-pair">
+              <label for="ohmV" data-ar="فرق الجهد (V)" data-en="Voltage (V)">فرق الجهد (V)</label>
+              <output id="ohmVOut" class="mono">12 V</output>
+            </div>
+            <input type="range" id="ohmV" min="2" max="24" step="1" value="12" />
+          </div>
+          <div class="control-row">
+            <div class="label-pair">
+              <label for="ohmR" data-ar="المقاومة الكهربائية (R)" data-en="Resistance (R)">المقاومة الكهربائية (R)</label>
+              <output id="ohmROut" class="mono">6 Ω</output>
+            </div>
+            <input type="range" id="ohmR" min="2" max="24" step="1" value="6" />
+          </div>
+          <div class="formula-strip mono">I = V / R &nbsp;·&nbsp; P = V × I</div>
+          <div class="readouts-grid">
+            <div class="readout"><span data-ar="شدة التيار (I)" data-en="Current (I)">شدة التيار (I)</span><strong id="ohmI" class="mono">2.00 A</strong></div>
+            <div class="readout"><span data-ar="القدرة (P)" data-en="Power (P)">القدرة (P)</span><strong id="ohmP" class="mono">24.0 W</strong></div>
+            <div class="readout"><span data-ar="توهج المصباح" data-en="Luminosity">توهج المصباح</span><strong id="ohmGlow" class="mono">50%</strong></div>
+            <div class="readout"><span data-ar="حالة الدائرة" data-en="Circuit State">حالة الدائرة</span><strong id="ohmState">نشطة</strong></div>
+          </div>
+          <div class="control-row inline-toggle">
+            <label for="ohmShowElectrons" data-ar="إظهار حركة الإلكترونات" data-en="Show Electron Flow">إظهار حركة الإلكترونات</label>
+            <input type="checkbox" id="ohmShowElectrons" checked />
+          </div>
+        </div>
+
+        <!-- Controls for Inclined Plane -->
+        <div class="exp-controls" data-panel="incline">
+          <div class="control-row">
+            <div class="label-pair">
+              <label for="incAngle" data-ar="زاوية الميل (θ)" data-en="Incline Angle (θ)">زاوية الميل (θ)</label>
+              <output id="incAngleOut" class="mono">30°</output>
+            </div>
+            <input type="range" id="incAngle" min="5" max="60" step="1" value="30" />
+          </div>
+          <div class="control-row">
+            <div class="label-pair">
+              <label for="incMass" data-ar="كتلة الصندوق (m)" data-en="Block Mass (m)">كتلة الصندوق (m)</label>
+              <output id="incMassOut" class="mono">5 kg</output>
+            </div>
+            <input type="range" id="incMass" min="1" max="20" step="1" value="5" />
+          </div>
+          <div class="control-row">
+            <div class="label-pair">
+              <label for="incMu" data-ar="معامل الاحتكاك (μₖ)" data-en="Friction Coeff. (μₖ)">معامل الاحتكاك (μₖ)</label>
+              <output id="incMuOut" class="mono">0.15</output>
+            </div>
+            <input type="range" id="incMu" min="0" max="0.8" step="0.05" value="0.15" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="incPlayBtn" data-ar="▶ تشغيل / إيقاف" data-en="▶ Play / Pause">▶ تشغيل / إيقاف</button>
+            <button type="button" class="btn-ghost" id="incResetBtn" data-ar="↺ إعادة" data-en="↺ Reset">↺ إعادة</button>
+          </div>
+          <div class="readouts-grid">
+            <div class="readout"><span data-ar="الوزن (mg)" data-en="Weight (mg)">الوزن (mg)</span><strong id="incW" class="mono">49.0 N</strong></div>
+            <div class="readout"><span data-ar="القوة العمودية (N)" data-en="Normal (N)">القوة العمودية (N)</span><strong id="incN" class="mono">42.4 N</strong></div>
+            <div class="readout"><span data-ar="مركبة الانزلاق" data-en="mg sin θ">مركبة الانزلاق</span><strong id="incPar" class="mono">24.5 N</strong></div>
+            <div class="readout"><span data-ar="التسارع (a)" data-en="Acceleration (a)">التسارع (a)</span><strong id="incA" class="mono">3.63 m/s²</strong></div>
+          </div>
+        </div>
+
+        <!-- Controls for Atomic Model -->
+        <div class="exp-controls" data-panel="atom">
+          <div class="control-row">
+            <label for="atomElement" data-ar="اختر العنصر" data-en="Select Element">اختر العنصر</label>
+            <select id="atomElement">
+              <option value="H">هيدروجين (H) — Z = 1</option>
+              <option value="He">هيليوم (He) — Z = 2</option>
+              <option value="Li">ليثيوم (Li) — Z = 3</option>
+              <option value="C" selected>كربون (C) — Z = 6</option>
+              <option value="O">أكسجين (O) — Z = 8</option>
+              <option value="Ne">نيون (Ne) — Z = 10</option>
+              <option value="Na">صوديوم (Na) — Z = 11</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <div class="label-pair">
+              <label for="atomSpeed" data-ar="سرعة الدوران" data-en="Orbit Speed">سرعة الدوران</label>
+              <output id="atomSpeedOut" class="mono">1.0×</output>
+            </div>
+            <input type="range" id="atomSpeed" min="0.2" max="2.5" step="0.1" value="1.0" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" id="atomPhotonBtn" data-ar="✨ إطلاق فوتون (E = hf)" data-en="✨ Emit Photon (E = hf)">✨ إطلاق فوتون (E = hf)</button>
+          </div>
+          <div class="readouts-grid">
+            <div class="readout"><span data-ar="البروتونات (p⁺)" data-en="Protons (p⁺)">البروتونات (p⁺)</span><strong id="atomP" class="mono">6</strong></div>
+            <div class="readout"><span data-ar="النيوترونات (n⁰)" data-en="Neutrons (n⁰)">النيوترونات (n⁰)</span><strong id="atomN" class="mono">6</strong></div>
+            <div class="readout"><span data-ar="الإلكترونات (e⁻)" data-en="Electrons (e⁻)">الإلكترونات (e⁻)</span><strong id="atomE" class="mono">6</strong></div>
+            <div class="readout"><span data-ar="التوزيع الإلكتروني" data-en="Shells">التوزيع الإلكتروني</span><strong id="atomShells" class="mono">2, 4</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="lab-footer">
+    <div class="container">
+      <span data-ar="© 2026 أكاديمية هشام (HECHAM ACADEMY) — مختبر العلوم والفيزياء ثلاثي الأبعاد" data-en="© 2026 HECHAM ACADEMY — Interactive 3D Science & Physics Lab">
+        © 2026 أكاديمية هشام (HECHAM ACADEMY) — مختبر العلوم والفيزياء ثلاثي الأبعاد
+      </span>
+    </div>
+  </footer>
+
+  <script>
+/* =====================================================================
+   HECHAM ACADEMY — Interactive 3D Lab Engine (Zero-Dependency WebGL-Look)
+   Supports Mouse Orbit, Touch Drag, Pinch/Wheel Zoom, HiDPI, AR/EN RTL/LTR
+   4 Experiments: Animal Cell, Ohm's Law Circuit, Inclined Plane, Atom
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  const canvas = document.getElementById("sceneCanvas");
+  const wrap = document.getElementById("canvasWrap");
+  const ctx = canvas.getContext("2d");
+
+  let lang = "ar";
+  let currentExp = "cell";
+  let autoRotate = true;
+  let time = 0;
+  let width = 800;
+  let height = 500;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  // 3D Orbit Camera
+  const cam = {
+    yaw: 0.45,
+    pitch: 0.32,
+    zoom: 1.0,
+    targetYaw: 0.45,
+    targetPitch: 0.32,
+    targetZoom: 1.0,
+  };
+
+  const defaultAngles = {
+    cell: { yaw: 0.45, pitch: 0.25, zoom: 1.02 },
+    ohm: { yaw: -0.45, pitch: 0.48, zoom: 1.0 },
+    incline: { yaw: -0.32, pitch: 0.26, zoom: 1.02 },
+    atom: { yaw: 0.5, pitch: 0.28, zoom: 1.0 },
+  };
+
+  const META = {
+    cell: {
+      cat: { ar: "الأحياء · الصف السابع", en: "Biology · Grade 7" },
+      title: { ar: "نموذج الخلية الحيوانية ثلاثي الأبعاد", en: "3D Animal Cell Model" },
+      desc: {
+        ar: "مقطع عرضي مجسم يوضح الغشاء البلازمي الشفاف والعضيات الأساسية. دوّر المجسم بالماوس أو اللمس وانقر على أي عضيّة لاستكشاف وظيفتها.",
+        en: "Interactive cutaway 3D model illustrating the plasma membrane and organelles. Orbit freely and select an organelle to learn its role.",
+      },
+    },
+    ohm: {
+      cat: { ar: "الفيزياء · الصف التاسع والثاني عشر", en: "Physics · Grades 9 & 12" },
+      title: { ar: "دائرة قانون أوم ثلاثية الأبعاد", en: "3D Ohm's Law Circuit" },
+      desc: {
+        ar: "غيّر فرق الجهد (V) والمقاومة (R) لمشاهدة تأثيرهما اللحظي على سرعة الإلكترونات وتوهج المصباح والقدرة الكهربائية (P = V × I).",
+        en: "Adjust voltage (V) and resistance (R) to observe real-time changes in electron flow speed, bulb luminosity, and power (P = V × I).",
+      },
+    },
+    incline: {
+      cat: { ar: "الفيزياء · الصف العاشر والحادي عشر", en: "Physics · Grades 10 & 11" },
+      title: { ar: "المستوى المائل وتحليل القوى ثلاثي الأبعاد", en: "3D Inclined Plane & Force Vectors" },
+      desc: {
+        ar: "تحكم بزاوية الميل والكتلة ومعامل الاحتكاك لمشاهدة متجهات القوى (الوزن، العمودية، مركبة الانزلاق، والاحتكاك) وتسارع الصندوق.",
+        en: "Control angle, mass, and friction coefficient to inspect live 3D force vectors and block acceleration down the slope.",
+      },
+    },
+    atom: {
+      cat: { ar: "الكيمياء والفيزياء الحديثة", en: "Chemistry & Modern Physics" },
+      title: { ar: "نموذج الذرة ومدارات الطاقة ثلاثي الأبعاد", en: "3D Atomic Model & Energy Shells" },
+      desc: {
+        ar: "اختر عنصراً لاستكشاف النواة وتوزيع الإلكترونات في المدارات ثلاثية الأبعاد، واضغط «إطلاق فوتون» لمشاهدة انتقال طاقي كمي.",
+        en: "Choose an element to explore its 3D nucleus and electron shells, then emit a photon to visualize a quantized transition.",
+      },
+    },
+  };
+
+  /* ---------------- 3D MATH HELPERS ---------------- */
+  function rotate(p, yaw = cam.yaw, pitch = cam.pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = p.x * cy - p.z * sy;
+    const z1 = p.x * sy + p.z * cy;
+    const y2 = p.y * cp - z1 * sp;
+    const z2 = p.y * sp + z1 * cp;
+    return { x: x1, y: y2, z: z2 };
+  }
+
+  function project(p) {
+    const r = rotate(p);
+    const fov = 560;
+    const dist = 540 / cam.zoom;
+    const s = fov / (fov + r.z + dist - 220);
+    return {
+      x: width * 0.5 + r.x * s,
+      y: height * 0.5 + r.y * s,
+      z: r.z,
+      s,
+    };
+  }
+
+  function hexToRgba(hex, alpha) {
+    const h = hex.replace("#", "");
+    const n = parseInt(h, 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+  }
+
+  function drawSphere3D(x, y, z, radius, color, opts = {}) {
+    const pr = project({ x, y, z });
+    const r = Math.max(1.2, radius * pr.s);
+    const lx = pr.x - r * 0.34;
+    const ly = pr.y - r * 0.34;
+    const grad = ctx.createRadialGradient(lx, ly, r * 0.08, pr.x, pr.y, r);
+    grad.addColorStop(0, opts.highlight || "#ffffff");
+    grad.addColorStop(0.28, color);
+    grad.addColorStop(1, opts.shadow || "rgba(2,6,18,0.92)");
+
+    ctx.save();
+    if (opts.alpha !== undefined) ctx.globalAlpha = opts.alpha;
+    if (opts.glow) {
+      ctx.shadowColor = opts.glow;
+      ctx.shadowBlur = opts.glowSize || 18;
+    }
+    ctx.beginPath();
+    ctx.arc(pr.x, pr.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    if (opts.stroke) {
+      ctx.lineWidth = opts.lineWidth || 1.4;
+      ctx.strokeStyle = opts.stroke;
+      ctx.stroke();
+    }
+    ctx.restore();
+    return pr;
+  }
+
+  function drawLine3D(a, b, color, lineWidth = 2, dash = null) {
+    const pa = project(a);
+    const pb = project(b);
+    ctx.save();
+    if (dash) ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(1, lineWidth * ((pa.s + pb.s) * 0.5));
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawArrow3D(a, b, color, label = "", widthPx = 3) {
+    const pa = project(a);
+    const pb = project(b);
+    const dx = pb.x - pa.x;
+    const dy = pb.y - pa.y;
+    const len = Math.hypot(dx, dy);
+    if (len < 3) return;
+    const ux = dx / len, uy = dy / len;
+    const head = Math.min(13, Math.max(7, len * 0.25));
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = widthPx;
+    ctx.lineCap = "round";
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x - ux * head * 0.55, pb.y - uy * head * 0.55);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(pb.x, pb.y);
+    ctx.lineTo(pb.x - ux * head - uy * head * 0.45, pb.y - uy * head + ux * head * 0.45);
+    ctx.lineTo(pb.x - ux * head + uy * head * 0.45, pb.y - uy * head - ux * head * 0.45);
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      ctx.shadowBlur = 4;
+      ctx.shadowColor = "#040b18";
+      ctx.font = "700 12px 'JetBrains Mono', 'IBM Plex Sans Arabic', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = color;
+      ctx.fillText(label, pb.x + ux * 16, pb.y + uy * 16 + 4);
+    }
+    ctx.restore();
+  }
+
+  function drawPoly3D(pts, fill, stroke = null, lineWidth = 1.2) {
+    const pr = pts.map(project);
+    const avgZ = pr.reduce((acc, p) => acc + p.z, 0) / pr.length;
+    return {
+      z: avgZ,
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        pr.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineWidth;
+          ctx.stroke();
+        }
+        ctx.restore();
+      },
+    };
+  }
+
+  function drawFloatingLabel(p, text, accent = "#5eead4", highlight = false) {
+    const pr = project(p);
+    ctx.save();
+    ctx.font = highlight
+      ? "700 13px 'IBM Plex Sans Arabic', 'Inter', sans-serif"
+      : "600 11.5px 'IBM Plex Sans Arabic', 'Inter', sans-serif";
+    const padX = 8;
+    const w = ctx.measureText(text).width + padX * 2;
+    const h = 22;
+    const x = pr.x - w / 2;
+    const y = pr.y - h / 2;
+
+    ctx.fillStyle = highlight ? "rgba(212,175,55,0.22)" : "rgba(4,11,24,0.82)";
+    ctx.strokeStyle = highlight ? "#f5e1a4" : hexToRgba(accent, 0.75);
+    ctx.lineWidth = highlight ? 1.6 : 1;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = highlight ? "#f5e1a4" : "#f3f6fc";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, pr.x, pr.y + 0.5);
+    ctx.restore();
+  }
+
+  function drawFloorGrid(yLevel, span = 180, step = 30) {
+    for (let i = -span; i <= span; i += step) {
+      drawLine3D({ x: i, y: yLevel, z: -span }, { x: i, y: yLevel, z: span }, "rgba(94,234,212,0.08)", 1);
+      drawLine3D({ x: -span, y: yLevel, z: i }, { x: span, y: yLevel, z: i }, "rgba(94,234,212,0.08)", 1);
+    }
+  }
+
+  /* =====================================================================
+     EXPERIMENT 1: 3D ANIMAL CELL
+     ===================================================================== */
+  const ORGANELLES = [
+    {
+      id: "nucleus",
+      color: "#a78bfa",
+      pos: { x: -12, y: -12, z: 0 },
+      r: 44,
+      name: { ar: "النواة (DNA)", en: "Nucleus (DNA)" },
+      info: {
+        ar: "مركز التحكم الوراثي في الخلية؛ تحتوي على الحمض النووي (DNA) وتنظم النمو والانقسام وبناء البروتينات.",
+        en: "Genetic command center housing DNA; directs cell growth, division, and protein synthesis.",
+      },
+    },
+    {
+      id: "mitochondria",
+      color: "#f97316",
+      pos: { x: 64, y: 20, z: 26 },
+      r: 22,
+      name: { ar: "الميتوكوندريا", en: "Mitochondria" },
+      info: {
+        ar: "مصنع الطاقة الخلوية؛ تحوّل الجلوكوز والأكسجين إلى جزيئات طاقة (ATP) عبر التنفس الخلوي.",
+        en: "Powerhouse of the cell; converts glucose and oxygen into usable ATP via cellular respiration.",
+      },
+    },
+    {
+      id: "er",
+      color: "#38bdf8",
+      pos: { x: -58, y: 28, z: 22 },
+      r: 20,
+      name: { ar: "الشبكة الإندوبلازمية", en: "Endoplasmic Reticulum" },
+      info: {
+        ar: "شبكة أغشية متصلة بالنواة تنقل المواد وتصنع البروتينات (الخشنة) والدهون (الملساء).",
+        en: "Membrane network connected to the nucleus for protein (rough) and lipid (smooth) synthesis.",
+      },
+    },
+    {
+      id: "golgi",
+      color: "#facc15",
+      pos: { x: 48, y: -48, z: -24 },
+      r: 18,
+      name: { ar: "جهاز جولجي", en: "Golgi Apparatus" },
+      info: {
+        ar: "يعدّل البروتينات القادمة من الشبكة الإندوبلازمية ويغلّفها في حويصلات لنقلها داخل الخلية أو خارجها.",
+        en: "Modifies, sorts, and packages proteins into vesicles for transport inside or outside the cell.",
+      },
+    },
+    {
+      id: "lysosome",
+      color: "#fb7185",
+      pos: { x: -24, y: 58, z: -32 },
+      r: 14,
+      name: { ar: "الليسوسوم", en: "Lysosome" },
+      info: {
+        ar: "يحتوي على إنزيمات هاضمة تحلل الفضلات والعضيات التالفة للحفاظ على نظافة الخلية.",
+        en: "Contains digestive enzymes that break down waste materials and worn-out cellular components.",
+      },
+    },
+    {
+      id: "vacuole",
+      color: "#2dd4bf",
+      pos: { x: 18, y: -36, z: 54 },
+      r: 15,
+      name: { ar: "الفجوة العصارية", en: "Vacuole" },
+      info: {
+        ar: "تخزن الماء والأملاح والمغذيات وتساعد في حفظ التوازن الداخلي للخلية.",
+        en: "Stores water, nutrients, and salts while supporting intracellular balance.",
+      },
+    },
+  ];
+
+  let selectedOrganelle = "nucleus";
+  const cellCutawayEl = document.getElementById("cellCutaway");
+  const cellLabelsEl = document.getElementById("cellLabels");
+
+  function buildOrganelleButtons() {
+    const list = document.getElementById("organelleList");
+    list.innerHTML = ORGANELLES.map(
+      (o) => `
+      <button type="button" class="org-btn ${o.id === selectedOrganelle ? "active" : ""}" data-org="${o.id}">
+        <span class="org-dot" style="background:${o.color};box-shadow:0 0 8px ${o.color};"></span>
+        <span>${o.name[lang]}</span>
+      </button>`
+    ).join("");
+    list.querySelectorAll(".org-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedOrganelle = btn.getAttribute("data-org");
+        buildOrganelleButtons();
+        updateOrganelleInfo();
+      });
+    });
+    updateOrganelleInfo();
+  }
+
+  function updateOrganelleInfo() {
+    const o = ORGANELLES.find((item) => item.id === selectedOrganelle) || ORGANELLES[0];
+    document.getElementById("organelleInfo").innerHTML =
+      `<strong style="color:${o.color};display:block;margin-bottom:4px;">${o.name[lang]}</strong>${o.info[lang]}`;
+  }
+
+  function renderCellScene() {
+    const memAlpha = Number(cellCutawayEl.value) / 100;
+    const showLabels = cellLabelsEl.checked;
+    const items = [];
+
+    // Orbiting cytoplasm molecules
+    for (let i = 0; i < 24; i++) {
+      const a = i * 1.15 + time * 0.25;
+      const b = Math.sin(i * 2.1 + time * 0.2) * 0.8;
+      const r = 90 + (i % 3) * 14;
+      const p = { x: Math.cos(a) * r, y: Math.sin(b) * 65, z: Math.sin(a) * r };
+      items.push({
+        z: rotate(p).z,
+        draw: () => drawSphere3D(p.x, p.y, p.z, 3.2, "#5eead4", { alpha: 0.48, shadow: "#0ea5a4" }),
+      });
+    }
+
+    // Back shell of translucent plasma membrane
+    items.push({
+      z: -155,
+      draw: () => {
+        const pc = project({ x: 0, y: 0, z: 0 });
+        const R = 132 * pc.s;
+        const g = ctx.createRadialGradient(pc.x - R * 0.25, pc.y - R * 0.25, R * 0.1, pc.x, pc.y, R);
+        g.addColorStop(0, `rgba(45,212,191,${(memAlpha * 0.25).toFixed(2)})`);
+        g.addColorStop(0.75, `rgba(14,116,144,${(memAlpha * 0.42).toFixed(2)})`);
+        g.addColorStop(1, `rgba(45,212,191,${Math.min(0.9, memAlpha + 0.15).toFixed(2)})`);
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(pc.x, pc.y, R * 1.06, R * 0.94, 0, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.lineWidth = 2.6;
+        ctx.strokeStyle = `rgba(94,234,212,${Math.min(0.95, memAlpha + 0.35).toFixed(2)})`;
+        ctx.stroke();
+        ctx.restore();
+      },
+    });
+
+    // Nucleus + glowing nucleolus
+    const nuc = ORGANELLES[0];
+    items.push({
+      z: rotate(nuc.pos).z,
+      draw: () => {
+        const isSel = selectedOrganelle === "nucleus";
+        drawSphere3D(nuc.pos.x, nuc.pos.y, nuc.pos.z, nuc.r, "#7c3aed", {
+          highlight: "#ddd6fe",
+          shadow: "#2e1065",
+          glow: isSel ? "#c4b5fd" : "#7c3aed",
+          glowSize: isSel ? 28 : 14,
+          stroke: isSel ? "#f5e1a4" : "rgba(196,181,253,0.45)",
+          lineWidth: isSel ? 2.4 : 1.2,
+          alpha: 0.9,
+        });
+        drawSphere3D(nuc.pos.x + 8, nuc.pos.y - 6, nuc.pos.z + 10, 14, "#f5e1a4", {
+          highlight: "#ffffff",
+          shadow: "#b45309",
+          glow: "#f5e1a4",
+          glowSize: 12,
+        });
+      },
+    });
+
+    // Mitochondria (2 capsules with cristae lines)
+    const mitoPositions = [
+      { x: 64, y: 20, z: 26, rot: 0.4 },
+      { x: -72, y: -38, z: -28, rot: -0.6 },
+    ];
+    mitoPositions.forEach((m) => {
+      items.push({
+        z: rotate(m).z,
+        draw: () => {
+          const isSel = selectedOrganelle === "mitochondria";
+          const a = { x: m.x - Math.cos(m.rot) * 18, y: m.y - Math.sin(m.rot) * 10, z: m.z - 8 };
+          const b = { x: m.x + Math.cos(m.rot) * 18, y: m.y + Math.sin(m.rot) * 10, z: m.z + 8 };
+          drawSphere3D(a.x, a.y, a.z, 15, "#ea580c", { glow: isSel ? "#fdba74" : "#f97316", glowSize: isSel ? 24 : 10, stroke: isSel ? "#f5e1a4" : null });
+          drawSphere3D(m.x, m.y, m.z, 16, "#f97316", { highlight: "#ffedd5", shadow: "#9a3412", stroke: isSel ? "#f5e1a4" : null });
+          drawSphere3D(b.x, b.y, b.z, 15, "#ea580c", { glow: isSel ? "#fdba74" : "#f97316", glowSize: isSel ? 24 : 10, stroke: isSel ? "#f5e1a4" : null });
+        },
+      });
+    });
+
+    // ER ribbons
+    const er = ORGANELLES[2];
+    for (let k = 0; k < 4; k++) {
+      const p = { x: er.pos.x + (k - 1.5) * 12, y: er.pos.y + Math.sin(k * 1.4) * 14, z: er.pos.z + (k % 2 ? 12 : -10) };
+      items.push({
+        z: rotate(p).z,
+        draw: () =>
+          drawSphere3D(p.x, p.y, p.z, 11, "#0284c7", {
+            highlight: "#bae6fd",
+            shadow: "#0c4a6e",
+            glow: selectedOrganelle === "er" ? "#7dd3fc" : null,
+            glowSize: 20,
+            stroke: selectedOrganelle === "er" ? "#f5e1a4" : null,
+          }),
+      });
+    }
+
+    // Golgi apparatus stacked sacs
+    const golgi = ORGANELLES[3];
+    for (let g = 0; g < 3; g++) {
+      const p = { x: golgi.pos.x, y: golgi.pos.y + (g - 1) * 12, z: golgi.pos.z + g * 5 };
+      items.push({
+        z: rotate(p).z,
+        draw: () =>
+          drawSphere3D(p.x, p.y, p.z, 12 - g * 1.2, "#eab308", {
+            highlight: "#fef9c3",
+            shadow: "#854d0e",
+            glow: selectedOrganelle === "golgi" ? "#fde047" : null,
+            glowSize: 18,
+            stroke: selectedOrganelle === "golgi" ? "#ffffff" : null,
+          }),
+      });
+    }
+
+    // Lysosome & Vacuoles
+    [
+      { org: ORGANELLES[4], r: 13 },
+      { org: ORGANELLES[5], r: 15 },
+      { org: ORGANELLES[4], pos: { x: 42, y: 66, z: -22 }, r: 10 },
+    ].forEach((entry) => {
+      const p = entry.pos || entry.org.pos;
+      const isSel = selectedOrganelle === entry.org.id;
+      items.push({
+        z: rotate(p).z,
+        draw: () =>
+          drawSphere3D(p.x, p.y, p.z, entry.r, entry.org.color, {
+            glow: isSel ? entry.org.color : null,
+            glowSize: 22,
+            stroke: isSel ? "#f5e1a4" : null,
+            lineWidth: 2,
+          }),
+      });
+    });
+
+    items.sort((a, b) => a.z - b.z);
+    items.forEach((it) => it.draw());
+
+    if (showLabels) {
+      ORGANELLES.forEach((o) => {
+        drawFloatingLabel(
+          { x: o.pos.x, y: o.pos.y - o.r * 0.85, z: o.pos.z },
+          o.name[lang],
+          o.color,
+          selectedOrganelle === o.id
+        );
+      });
+    }
+  }
+
+  /* =====================================================================
+     EXPERIMENT 2: 3D OHM'S LAW CIRCUIT
+     ===================================================================== */
+  const ohmV = document.getElementById("ohmV");
+  const ohmR = document.getElementById("ohmR");
+  const ohmShowE = document.getElementById("ohmShowElectrons");
+
+  function updateOhmUI() {
+    const V = Number(ohmV.value);
+    const R = Number(ohmR.value);
+    const I = V / R;
+    const P = V * I;
+    const glow = Math.min(100, Math.round((P / 120) * 100));
+    document.getElementById("ohmVOut").textContent = `${V} V`;
+    document.getElementById("ohmROut").textContent = `${R} Ω`;
+    document.getElementById("ohmI").textContent = `${I.toFixed(2)} A`;
+    document.getElementById("ohmP").textContent = `${P.toFixed(1)} W`;
+    document.getElementById("ohmGlow").textContent = `${glow}%`;
+    document.getElementById("ohmState").textContent =
+      I > 4
+        ? lang === "ar" ? "تيار مرتفع" : "High Current"
+        : I < 0.7
+        ? lang === "ar" ? "تيار ضعيف" : "Low Current"
+        : lang === "ar" ? "مثالية" : "Nominal";
+    return { V, R, I, P, glow };
+  }
+
+  function renderOhmScene() {
+    const { V, R, I, glow } = updateOhmUI();
+    drawFloorGrid(62, 180, 30);
+
+    // 3D base board
+    const base = [
+      drawPoly3D(
+        [{ x: -165, y: 54, z: -105 }, { x: 165, y: 54, z: -105 }, { x: 165, y: 54, z: 105 }, { x: -165, y: 54, z: 105 }],
+        "rgba(11,28,56,0.92)",
+        "rgba(212,175,55,0.45)",
+        1.5
+      ),
+      drawPoly3D(
+        [{ x: -165, y: 54, z: 105 }, { x: 165, y: 54, z: 105 }, { x: 165, y: 66, z: 105 }, { x: -165, y: 66, z: 105 }],
+        "rgba(7,19,38,0.95)",
+        "rgba(212,175,55,0.28)"
+      ),
+      drawPoly3D(
+        [{ x: 165, y: 54, z: -105 }, { x: 165, y: 54, z: 105 }, { x: 165, y: 66, z: 105 }, { x: 165, y: 66, z: -105 }],
+        "rgba(5,14,29,0.95)",
+        "rgba(212,175,55,0.2)"
+      ),
+    ];
+    base.sort((a, b) => a.z - b.z).forEach((f) => f.draw());
+
+    // Copper wire loop corners
+    const corners = [
+      { x: -120, y: 42, z: -72 },
+      { x: 120, y: 42, z: -72 },
+      { x: 120, y: 42, z: 72 },
+      { x: -120, y: 42, z: 72 },
+    ];
+    for (let i = 0; i < 4; i++) {
+      drawLine3D(corners[i], corners[(i + 1) % 4], "#38bdf8", 4.5);
+      drawLine3D(corners[i], corners[(i + 1) % 4], "#e0f2fe", 1.3);
+    }
+
+    // Animated electrons around loop
+    if (ohmShowE.checked) {
+      const count = 18;
+      const speed = 0.08 + I * 0.07;
+      for (let i = 0; i < count; i++) {
+        const t = ((i / count) + time * speed) % 1;
+        const seg = t * 4;
+        const idx = Math.floor(seg) % 4;
+        const f = seg - Math.floor(seg);
+        const a = corners[idx];
+        const b = corners[(idx + 1) % 4];
+        const ex = a.x + (b.x - a.x) * f;
+        const ey = a.y + (b.y - a.y) * f;
+        const ez = a.z + (b.z - a.z) * f;
+        drawSphere3D(ex, ey, ez, 4.6, "#2dd4bf", { glow: "#5eead4", glowSize: 12 });
+      }
+    }
+
+    // 3D Battery on left edge
+    drawSphere3D(-120, 20, 0, 22, "#1e293b", { highlight: "#64748b", stroke: "#d4af37" });
+    drawSphere3D(-120, -4, 0, 22, "#d97706", { highlight: "#fde68a", stroke: "#f5e1a4" });
+    drawSphere3D(-120, -24, 0, 9, "#f5e1a4", { glow: "#f5e1a4", glowSize: 10 });
+
+    // 3D Resistor on front edge
+    for (let s = -2; s <= 2; s++) {
+      drawSphere3D(s * 14, 38, 72, 11, s === 0 ? "#ef4444" : s === 1 ? "#eab308" : "#d97706", {
+        highlight: "#fef3c7",
+        shadow: "#451a03",
+      });
+    }
+
+    // 3D Bulb on back edge (glows dynamically!)
+    const bulbPos = { x: 0, y: 12, z: -72 };
+    const alpha = Math.min(0.95, 0.25 + glow / 110);
+    drawSphere3D(0, 38, -72, 16, "#475569", { highlight: "#cbd5e1" }); // socket
+    drawSphere3D(bulbPos.x, bulbPos.y, bulbPos.z, 26 + glow * 0.14, "#fde047", {
+      alpha: Math.min(0.55, 0.12 + glow / 180),
+      glow: "#fde047",
+      glowSize: 22 + glow * 0.5,
+    });
+    drawSphere3D(bulbPos.x, bulbPos.y, bulbPos.z, 22, "#fef08a", {
+      highlight: "#ffffff",
+      shadow: "#a16207",
+      alpha,
+      glow: "#facc15",
+      glowSize: 12 + glow * 0.4,
+      stroke: "#fffbeb",
+      lineWidth: 1.2,
+    });
+
+    // Labels
+    drawFloatingLabel({ x: -120, y: -46, z: 0 }, `${V} V`, "#f5e1a4", true);
+    drawFloatingLabel({ x: 0, y: 4, z: 86 }, `R = ${R} Ω`, "#fbbf24");
+    drawFloatingLabel({ x: 0, y: -34, z: -72 }, `I = ${I.toFixed(2)} A`, "#5eead4");
+  }
+
+  /* =====================================================================
+     EXPERIMENT 3: 3D INCLINED PLANE
+     ===================================================================== */
+  const incAngle = document.getElementById("incAngle");
+  const incMass = document.getElementById("incMass");
+  const incMu = document.getElementById("incMu");
+  let incPlaying = true;
+  let incProgress = 0.2;
+  let incVel = 0;
+
+  function getInclinePhysics() {
+    const thetaDeg = Number(incAngle.value);
+    const theta = (thetaDeg * Math.PI) / 180;
+    const m = Number(incMass.value);
+    const mu = Number(incMu.value);
+    const g = 9.8;
+    const W = m * g;
+    const N = W * Math.cos(theta);
+    const fPar = W * Math.sin(theta);
+    const fFric = mu * N;
+    const a = Math.max(0, (fPar - fFric) / m);
+    document.getElementById("incAngleOut").textContent = `${thetaDeg}°`;
+    document.getElementById("incMassOut").textContent = `${m} kg`;
+    document.getElementById("incMuOut").textContent = mu.toFixed(2);
+    document.getElementById("incW").textContent = `${W.toFixed(1)} N`;
+    document.getElementById("incN").textContent = `${N.toFixed(1)} N`;
+    document.getElementById("incPar").textContent = `${fPar.toFixed(1)} N`;
+    document.getElementById("incA").textContent = `${a.toFixed(2)} m/s²`;
+    return { thetaDeg, theta, m, mu, W, N, fPar, fFric, a };
+  }
+
+  function renderInclineScene(dt) {
+    const ph = getInclinePhysics();
+    drawFloorGrid(72, 190, 32);
+
+    if (incPlaying) {
+      if (ph.a > 0.01) {
+        incVel += ph.a * dt * 0.22;
+        incProgress += incVel * dt * 0.55;
+        if (incProgress > 0.88) {
+          incProgress = 0.14;
+          incVel = 0;
+        }
+      }
+    }
+
+    const baseLen = 230;
+    const h = Math.min(145, Math.tan(ph.theta) * baseLen);
+    const xL = -baseLen * 0.5;
+    const xR = baseLen * 0.5;
+    const yB = 72;
+    const yT = yB - h;
+    const zF = 48;
+    const zB = -48;
+
+    // 3D wedge faces
+    const wedge = [
+      drawPoly3D([{ x: xL, y: yB, z: zF }, { x: xR, y: yB, z: zF }, { x: xR, y: yT, z: zF }], "rgba(14,36,68,0.94)", "#d4af37", 1.8),
+      drawPoly3D([{ x: xL, y: yB, z: zB }, { x: xR, y: yB, z: zB }, { x: xR, y: yT, z: zB }], "rgba(8,22,44,0.88)", "rgba(212,175,55,0.45)", 1.3),
+      drawPoly3D([{ x: xL, y: yB, z: zF }, { x: xR, y: yT, z: zF }, { x: xR, y: yT, z: zB }, { x: xL, y: yB, z: zB }], "rgba(45,212,191,0.22)", "#5eead4", 1.6),
+      drawPoly3D([{ x: xR, y: yB, z: zF }, { x: xR, y: yT, z: zF }, { x: xR, y: yT, z: zB }, { x: xR, y: yB, z: zB }], "rgba(7,21,42,0.92)", "rgba(212,175,55,0.4)", 1.2),
+    ];
+    wedge.sort((a, b) => a.z - b.z).forEach((f) => f.draw());
+
+    // Position crate on slope
+    const t = 1 - incProgress; // high -> low
+    const sx = xL + (xR - xL) * t;
+    const sy = yB + (yT - yB) * t;
+    const slopeVec = { x: xR - xL, y: yT - yB };
+    const slen = Math.hypot(slopeVec.x, slopeVec.y);
+    const ux = slopeVec.x / slen;
+    const uy = slopeVec.y / slen;
+    const nx = -uy; // points up-left perpendicular to slope
+    const ny = ux;
+    // Ensure normal points upward (negative y)
+    const nSign = ny < 0 ? 1 : -1;
+    const nux = nx * nSign;
+    const nuy = ny * nSign;
+
+    const cSize = 22 + ph.m * 0.65;
+    const center = { x: sx + nux * cSize, y: sy + nuy * cSize, z: 0 };
+
+    // Build 3D crate corners
+    function corner(along, perp, z) {
+      return {
+        x: center.x + ux * along + nux * perp,
+        y: center.y + uy * along + nuy * perp,
+        z,
+      };
+    }
+    const dz = cSize * 0.9;
+    const cFaces = [
+      drawPoly3D([corner(-cSize, -cSize, dz), corner(cSize, -cSize, dz), corner(cSize, cSize, dz), corner(-cSize, cSize, dz)], "rgba(212,175,55,0.9)", "#fef3c7", 1.5),
+      drawPoly3D([corner(-cSize, -cSize, -dz), corner(cSize, -cSize, -dz), corner(cSize, cSize, -dz), corner(-cSize, cSize, -dz)], "rgba(146,64,14,0.88)", "#f5e1a4", 1.2),
+      drawPoly3D([corner(-cSize, cSize, dz), corner(cSize, cSize, dz), corner(cSize, cSize, -dz), corner(-cSize, cSize, -dz)], "rgba(245,225,164,0.95)", "#ffffff", 1.4),
+      drawPoly3D([corner(-cSize, -cSize, dz), corner(-cSize, cSize, dz), corner(-cSize, cSize, -dz), corner(-cSize, -cSize, -dz)], "rgba(180,130,40,0.92)", "#f5e1a4", 1.2),
+      drawPoly3D([corner(cSize, -cSize, dz), corner(cSize, cSize, dz), corner(cSize, cSize, -dz), corner(cSize, -cSize, -dz)], "rgba(160,112,32,0.92)", "#f5e1a4", 1.2),
+    ];
+    cFaces.sort((a, b) => a.z - b.z).forEach((f) => f.draw());
+
+    // 3D Force Vectors
+    const scale = 0.8 + Math.min(0.9, ph.W / 180);
+    drawArrow3D(center, { x: center.x, y: center.y + 62 * scale, z: 0 }, "#fb7185", "W = mg", 3.2);
+    drawArrow3D(center, { x: center.x + nux * 54 * scale * Math.cos(ph.theta), y: center.y + nuy * 54 * scale * Math.cos(ph.theta), z: 0 }, "#5eead4", "N", 3.2);
+    drawArrow3D(center, { x: center.x - ux * 58 * scale * Math.sin(ph.theta), y: center.y - uy * 58 * scale * Math.sin(ph.theta), z: 0 }, "#f5e1a4", "mg sin θ", 3);
+    if (ph.mu > 0.01) {
+      drawArrow3D(center, { x: center.x + ux * (28 + ph.mu * 36), y: center.y + uy * (28 + ph.mu * 36), z: 0 }, "#fb923c", "fₖ", 2.8);
+    }
+    drawFloatingLabel({ x: xL + 42, y: yB - 14, z: zF }, `θ = ${ph.thetaDeg}°`, "#5eead4", true);
+  }
+
+  /* =====================================================================
+     EXPERIMENT 4: 3D ATOMIC MODEL
+     ===================================================================== */
+  const ELEMENTS = {
+    H: { z: 1, n: 0, shells: [1] },
+    He: { z: 2, n: 2, shells: [2] },
+    Li: { z: 3, n: 4, shells: [2, 1] },
+    C: { z: 6, n: 6, shells: [2, 4] },
+    O: { z: 8, n: 8, shells: [2, 6] },
+    Ne: { z: 10, n: 10, shells: [2, 8] },
+    Na: { z: 11, n: 12, shells: [2, 8, 1] },
+  };
+  const atomEl = document.getElementById("atomElement");
+  const atomSpeed = document.getElementById("atomSpeed");
+  let photonPulse = 0;
+
+  function updateAtomUI() {
+    const el = ELEMENTS[atomEl.value] || ELEMENTS.C;
+    document.getElementById("atomP").textContent = String(el.z);
+    document.getElementById("atomN").textContent = String(el.n);
+    document.getElementById("atomE").textContent = String(el.z);
+    document.getElementById("atomShells").textContent = el.shells.join(", ");
+    document.getElementById("atomSpeedOut").textContent = `${Number(atomSpeed.value).toFixed(1)}×`;
+    return el;
+  }
+
+  function renderAtomScene(dt) {
+    const el = updateAtomUI();
+    const spd = Number(atomSpeed.value);
+    const items = [];
+
+    // Nucleus protons & neutrons
+    const totalNuc = el.z + el.n;
+    for (let i = 0; i < Math.min(totalNuc, 24); i++) {
+      const golden = i * 2.39996;
+      const rad = totalNuc === 1 ? 0 : 7 + (i % 3) * 5;
+      const py = (Math.sin(i * 1.9) * rad) * 0.7;
+      const px = Math.cos(golden) * rad;
+      const pz = Math.sin(golden) * rad;
+      const isProton = i < el.z;
+      items.push({
+        z: rotate({ x: px, y: py, z: pz }).z,
+        draw: () =>
+          drawSphere3D(px, py, pz, isProton ? 8.5 : 8, isProton ? "#f59e0b" : "#38bdf8", {
+            highlight: isProton ? "#fef3c7" : "#e0f2fe",
+            shadow: isProton ? "#78350f" : "#0c4a6e",
+            glow: isProton ? "#f59e0b" : null,
+            glowSize: 10,
+          }),
+      });
+    }
+
+    // 3D Electron Shells & Orbiting Electrons
+    const tilts = [
+      { rx: 0.45, rz: 0.25, col: "rgba(245,225,164,0.42)", eCol: "#fde047" },
+      { rx: -0.62, rz: 1.05, col: "rgba(45,212,191,0.45)", eCol: "#5eead4" },
+      { rx: 0.85, rz: -0.78, col: "rgba(167,139,250,0.48)", eCol: "#c4b5fd" },
+    ];
+
+    el.shells.forEach((eCount, sIdx) => {
+      const R = 64 + sIdx * 40;
+      const tCfg = tilts[sIdx % tilts.length];
+      const orbitPt = (theta) => {
+        const x0 = Math.cos(theta) * R;
+        const y0 = Math.sin(theta) * R;
+        const y1 = y0 * Math.cos(tCfg.rx);
+        const z1 = y0 * Math.sin(tCfg.rx);
+        return {
+          x: x0 * Math.cos(tCfg.rz) - y1 * Math.sin(tCfg.rz),
+          y: x0 * Math.sin(tCfg.rz) + y1 * Math.cos(tCfg.rz),
+          z: z1,
+        };
+      };
+
+      // Ring segments
+      ctx.save();
+      ctx.beginPath();
+      for (let k = 0; k <= 64; k++) {
+        const pt = project(orbitPt((k / 64) * Math.PI * 2));
+        if (k === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = tCfg.col;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.restore();
+
+      // Electrons
+      for (let e = 0; e < eCount; e++) {
+        const ang = (e / eCount) * Math.PI * 2 + time * spd * (1.5 - sIdx * 0.35);
+        const ep = orbitPt(ang);
+        items.push({
+          z: rotate(ep).z,
+          draw: () =>
+            drawSphere3D(ep.x, ep.y, ep.z, 6.2, tCfg.eCol, {
+              glow: tCfg.eCol,
+              glowSize: 16,
+            }),
+        });
+      }
+    });
+
+    items.sort((a, b) => a.z - b.z).forEach((it) => it.draw());
+
+    // Photon emission wave burst
+    if (photonPulse > 0) {
+      photonPulse = Math.max(0, photonPulse - dt * 0.75);
+      const pStart = 20 + (1 - photonPulse) * 180;
+      const pts = [];
+      for (let i = 0; i < 24; i++) {
+        const d = pStart + i * 4.5;
+        pts.push(project({ x: d, y: -d * 0.45 + Math.sin(i * 0.9 - time * 18) * 10, z: 0 }));
+      }
+      ctx.save();
+      ctx.strokeStyle = `rgba(253,224,71,${photonPulse.toFixed(2)})`;
+      ctx.lineWidth = 3;
+      ctx.shadowColor = "#fde047";
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+      ctx.stroke();
+      ctx.fillStyle = `rgba(254,240,138,${photonPulse.toFixed(2)})`;
+      ctx.font = "700 13px 'JetBrains Mono', sans-serif";
+      const last = pts[pts.length - 1];
+      ctx.fillText("E = hf", last.x + 8, last.y);
+      ctx.restore();
+    }
+  }
+
+  /* ---------------- RENDER LOOP ---------------- */
+  function resize() {
+    const rect = wrap.getBoundingClientRect();
+    width = Math.max(260, rect.width);
+    height = Math.max(260, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  let lastTs = performance.now();
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    time += dt;
+
+    if (autoRotate && !dragging) {
+      cam.targetYaw += dt * 0.24;
+    }
+    cam.yaw += (cam.targetYaw - cam.yaw) * 0.1;
+    cam.pitch += (cam.targetPitch - cam.pitch) * 0.1;
+    cam.zoom += (cam.targetZoom - cam.zoom) * 0.12;
+    document.getElementById("hudZoom").textContent = `${Math.round(cam.zoom * 100)}%`;
+
+    ctx.clearRect(0, 0, width, height);
+
+    if (currentExp === "cell") renderCellScene();
+    else if (currentExp === "ohm") renderOhmScene();
+    else if (currentExp === "incline") renderInclineScene(dt);
+    else if (currentExp === "atom") renderAtomScene(dt);
+
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------------- INPUT: MOUSE + TOUCH ORBIT & ZOOM ---------------- */
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+  let pinchDist = null;
+
+  wrap.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    wrap.setPointerCapture(e.pointerId);
+  });
+  wrap.addEventListener("pointermove", (e) => {
+    if (!dragging || pinchDist !== null) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    cam.targetYaw += dx * 0.008;
+    cam.targetPitch = Math.max(-1.15, Math.min(1.15, cam.targetPitch + dy * 0.008));
+  });
+  const endDrag = () => { dragging = false; };
+  wrap.addEventListener("pointerup", endDrag);
+  wrap.addEventListener("pointercancel", endDrag);
+
+  wrap.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    cam.targetZoom = Math.max(0.55, Math.min(1.9, cam.targetZoom - e.deltaY * 0.001));
+  }, { passive: false });
+
+  wrap.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const d = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (pinchDist !== null) {
+        cam.targetZoom = Math.max(0.55, Math.min(1.9, cam.targetZoom + (d - pinchDist) * 0.004));
+      }
+      pinchDist = d;
+    }
+  }, { passive: false });
+  wrap.addEventListener("touchend", () => { pinchDist = null; });
+
+  /* ---------------- UI CONTROLS & LANGUAGE ---------------- */
+  function syncHeaderMeta() {
+    const m = META[currentExp];
+    document.getElementById("stageCategory").textContent = m.cat[lang];
+    document.getElementById("stageTitle").textContent = m.title[lang];
+    document.getElementById("stageDesc").textContent = m.desc[lang];
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-ar][data-en]").forEach((el) => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
+    document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+    syncHeaderMeta();
+    buildOrganelleButtons();
+    updateOhmUI();
+    getInclinePhysics();
+    updateAtomUI();
+  }
+
+  function selectExp(exp) {
+    currentExp = exp;
+    document.querySelectorAll(".exp-tab").forEach((b) => {
+      const active = b.getAttribute("data-exp") === exp;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll(".exp-controls").forEach((p) => {
+      p.classList.toggle("active", p.getAttribute("data-panel") === exp);
+    });
+    const d = defaultAngles[exp];
+    cam.targetYaw = d.yaw;
+    cam.targetPitch = d.pitch;
+    cam.targetZoom = d.zoom;
+    syncHeaderMeta();
+  }
+
+  document.querySelectorAll(".exp-tab").forEach((b) => {
+    b.addEventListener("click", () => selectExp(b.getAttribute("data-exp")));
+  });
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "ar" ? "en" : "ar";
+    applyLang();
+  });
+  document.getElementById("resetCamBtn").addEventListener("click", () => {
+    const d = defaultAngles[currentExp];
+    cam.targetYaw = d.yaw;
+    cam.targetPitch = d.pitch;
+    cam.targetZoom = d.zoom;
+  });
+  document.getElementById("autoRotateBtn").addEventListener("click", (e) => {
+    autoRotate = !autoRotate;
+    e.currentTarget.setAttribute("aria-pressed", String(autoRotate));
+  });
+  document.getElementById("zoomInBtn").addEventListener("click", () => {
+    cam.targetZoom = Math.min(1.9, cam.targetZoom + 0.15);
+  });
+  document.getElementById("zoomOutBtn").addEventListener("click", () => {
+    cam.targetZoom = Math.max(0.55, cam.targetZoom - 0.15);
+  });
+
+  document.getElementById("incPlayBtn").addEventListener("click", () => {
+    incPlaying = !incPlaying;
+  });
+  document.getElementById("incResetBtn").addEventListener("click", () => {
+    incProgress = 0.14;
+    incVel = 0;
+  });
+  document.getElementById("atomPhotonBtn").addEventListener("click", () => {
+    photonPulse = 1.0;
+  });
+
+  window.addEventListener("resize", resize);
+  resize();
+  applyLang();
+  requestAnimationFrame(frame);
+})();
+
+</script>
+</body>
+</html>
