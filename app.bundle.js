@@ -2644,6 +2644,9 @@ function renderHomePage(container, lang) {
             <button type="button" class="btn btn-outline-light" data-go-page="assessments">
               <span>⚡ ${t.ctaAssessments}</span>
             </button>
+                        <a href="./lab3d.html" class="btn btn-teal">
+              <span>🧊 ${lang === 'ar' ? 'المختبر ثلاثي الأبعاد (3D)' : '3D Virtual Lab'}</span>
+            </a>
           </div>
 
           <div class="hero-pillars-strip">
